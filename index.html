@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yámalo · Un viaje a tu interior</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marca Yámalo: azul profundo + rosa vibrante sobre blanco cálido; secciones apiladas con columnas que se pliegan en móvil */
+  --navy:#041664; --pink:#FF3399; --blush:#FFD5EA; --mist:#FFF4F9; --ink:#1d2140; --muted:#5d6080; --line:#eedde7;
+  --display:"Poppins",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);color:var(--navy);line-height:1.2;text-wrap:balance;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:44px;height:auto}
+.brand span{font-family:var(--display);font-weight:700;color:var(--navy);letter-spacing:.08em}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--pink)}
+.btn{display:inline-block;font-family:var(--display);font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:999px;border:2px solid var(--pink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.btn.primary{background:var(--pink);color:#fff}
+.btn.ghost{color:var(--pink);background:#fff}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.hero{background:linear-gradient(180deg,var(--mist),#fff);padding:56px 0 48px}
+.hero .grid{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.eyebrow{font-family:var(--display);font-weight:600;color:var(--pink);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,5vw,54px)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:34ch;margin:16px 0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.pillars{display:grid;gap:12px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.pillar b{font-family:var(--display);color:var(--navy);display:block}
+.pillar small{color:var(--muted);font-size:14px}
+section{padding:60px 0}
+.sec-head{max-width:640px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(26px,3.4vw,36px)}
+.sec-head p{color:var(--muted);margin:10px 0 0}
+.free{background:var(--navy);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.free h2,.free h3{color:#fff}
+.free .tag{display:inline-block;background:var(--pink);color:#fff;font-family:var(--display);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.free ul{margin:14px 0 22px;padding-left:20px;color:#dfe3ff}
+.keyword{background:#fff;color:var(--navy);border-radius:18px;padding:24px;text-align:center}
+.keyword .word{font-family:var(--display);font-weight:700;font-size:34px;color:var(--pink);letter-spacing:.06em;margin:6px 0}
+.keyword p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff}
+.step .n{font-family:var(--display);font-weight:700;color:var(--pink);font-size:14px}
+.step h3{font-size:19px;margin:6px 0 6px}
+.step p{margin:0;color:var(--muted);font-size:15.5px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--mist);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+.card a{color:var(--pink);font-weight:700;text-decoration:none;font-size:15px}
+.cal{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15.5px}
+th{background:var(--blush);color:var(--navy);font-family:var(--display);font-weight:600;text-align:left;padding:12px 16px;font-size:14px}
+td{padding:12px 16px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+td.mes{color:var(--muted);white-space:nowrap}
+td.tema{font-weight:700;color:var(--navy)}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pill.now{background:var(--pink);color:#fff}
+.pill.ok{background:var(--navy);color:#fff}
+.pill.soon{background:var(--blush);color:var(--navy)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+.quote{font-family:var(--display);font-weight:600;color:var(--pink);font-size:clamp(22px,3vw,30px);line-height:1.3}
+.cta{background:var(--blush);border-radius:24px;padding:40px;text-align:center}
+.cta h2{font-size:clamp(26px,3.4vw,34px)}
+.cta p{color:var(--navy);max-width:52ch;margin:10px auto 22px}
+footer{padding:30px 0 40px;color:var(--muted);font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--navy);font-weight:700;text-decoration:none}
+@media (max-width:820px){
+  .hero .grid,.free,.about{grid-template-columns:1fr}
+  .steps,.services{grid-template-columns:1fr}
+  .nav ul{display:none}
+  .free{padding:26px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio"><img src="data:image/jpeg;base64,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" alt="Logo Yámalo"><span>YÁMALO</span></a>
+    <ul>
+      <li><a href="#gratis">Workbook gratis</a></li>
+      <li><a href="#workbooks">Workbooks</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="btn primary" href="https://ig.me/m/yamalo_oficial">Escríbeme</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">Yámalo · Un viaje a tu interior</p>
+        <h1>Un espacio para volver a ti</h1>
+        <p class="lead">Conecta con tu bienestar y crea una vida más consciente y en equilibrio, a tu ritmo.</p>
+        <div class="actions">
+          <a class="btn primary" href="#gratis">Recibe tu workbook gratis</a>
+          <a class="btn ghost" href="#servicios">Conoce los servicios</a>
+        </div>
+      </div>
+      <div class="pillars" aria-label="Pilares Yámalo">
+        <div class="pillar"><b>Confía</b><small>en tu proceso</small></div>
+        <div class="pillar"><b>Fluye</b><small>con lo que eres</small></div>
+        <div class="pillar"><b>Renace</b><small>cada día</small></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="gratis">
+    <div class="wrap">
+      <div class="free">
+        <div>
+          <span class="tag">Workbook del mes · Noviembre 2026</span>
+          <h2>Ikigai: encuentra tu propósito</h2>
+          <p>Un primer paso gratuito para explorar qué amas, en qué eres buena, qué necesita el mundo de ti y cómo eso puede sostenerte.</p>
+          <ul>
+            <li>Tu mapa Ikigai en cuatro círculos</li>
+            <li>Preguntas guía para cada área</li>
+            <li>Una pregunta poderosa para cerrar</li>
+          </ul>
+        </div>
+        <div class="keyword">
+          <p>Escríbeme por mensaje directo en Instagram la palabra</p>
+          <div class="word">IKIGAI</div>
+          <p>y te envío tu workbook gratuito.</p>
+          <a class="btn primary" href="https://ig.me/m/yamalo_oficial">Enviar mensaje a @yamalo_oficial</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Así es tu camino con Yámalo</h2>
+        <p>Empiezas con un primer paso sin costo y avanzas cuando sientas que es tu momento.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">Paso 1 · Gratis</span><h3>Abrebocas del mes</h3><p>Recibes la edición gratuita del workbook para mirarte y empezar a nombrar lo que sientes.</p></div>
+        <div class="step"><span class="n">Paso 2 · Edición completa</span><h3>Profundiza</h3><p>El workbook completo te guía con ejercicios, prioridades y un plan de acción para llevarlo a tu vida.</p></div>
+        <div class="step"><span class="n">Paso 3 · Acompañamiento</span><h3>Camina acompañada</h3><p>Si quieres ir más allá, agendamos tu primera sesión de exploración sin costo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workbooks" style="background:var(--mist)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Un workbook nuevo cada mes</h2>
+        <p>Cada tema tiene una edición gratuita para empezar y una edición completa para profundizar.</p>
+      </div>
+      <div class="cal">
+        <table>
+          <thead><tr><th>Mes</th><th>Workbook</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="mes">Disponible</td><td class="tema">La Rueda de la Vida</td><td><a class="pill ok" href="https://go.hotmart.com/H107115927H">Comprar en Hotmart</a></td></tr>
+            <tr><td class="mes">Nov 2026</td><td class="tema">Ikigai: encuentra tu propósito</td><td><span class="pill now">Este mes</span></td></tr>
+            <tr><td class="mes">Dic 2026</td><td class="tema">Cierre de año: balance, gratitud y soltar</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Ene 2027</td><td class="tema">Visión 2027: metas con sentido</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Feb 2027</td><td class="tema">Amor propio y autoestima</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Mar 2027</td><td class="tema">Creencias que te limitan</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Abr 2027</td><td class="tema">Mis valores, mi brújula</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">May 2027</td><td class="tema">Límites sanos: aprender a decir no</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Jun 2027</td><td class="tema">Hábitos que te sostienen</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Jul 2027</td><td class="tema">Revisión de mitad de año</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Ago 2027</td><td class="tema">Tu relación con el dinero</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Sep 2027</td><td class="tema">Tiempo y energía en equilibrio</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Oct 2027</td><td class="tema">Liderazgo personal</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Nov 2027</td><td class="tema">Mis fortalezas</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Dic 2027</td><td class="tema">Cierre 2027 y carta a tu yo del futuro</td><td><span class="pill soon">Próximamente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">¿Quieres la edición completa del workbook del mes? Escríbeme «QUIERO IKIGAI» por mensaje directo.</p>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Servicios</h2>
+        <p>Acompañamiento para tu bienestar integral: hábitos, emociones y mindset para una vida plena.</p>
+      </div>
+      <div class="services">
+        <div class="card"><h3>Coaching y liderazgo</h3><p>Sesiones personalizadas para ganar claridad, definir prioridades y liderar tu vida con intención.</p><a href="https://ig.me/m/yamalo_oficial">Agendar sesión de exploración →</a></div>
+        <div class="card"><h3>Reiki</h3><p>Energía que armoniza, libera y restaura. Un espacio para soltar tensiones y volver a tu centro.</p><a href="https://ig.me/m/yamalo_oficial">Preguntar disponibilidad →</a></div>
+        <div class="card"><h3>Talleres de bienestar</h3><p>Talleres presenciales y grupales para trabajar herramientas de autoconocimiento en comunidad.</p><a href="https://ig.me/m/yamalo_oficial">Ver próximos talleres →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap about">
+      <p class="quote">Tu vida no necesita estar perfecta para empezar a transformarla.</p>
+      <div>
+        <h2 style="font-size:26px">Hola, soy Yansy</h2>
+        <p style="color:var(--muted)">Creé Yámalo como un espacio para volver a ti: para mirarte sin juicio, escucharte y elegir hacia dónde quieres avanzar. Aquí encuentras herramientas prácticas, acompañamiento cercano y un camino que respeta tu ritmo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Tu primera sesión de exploración es sin costo</h2>
+        <p>Escríbeme por Instagram y cuéntame qué te gustaría trabajar. Te respondo para agendar.</p>
+        <a class="btn navy" href="https://ig.me/m/yamalo_oficial">Escribir a @yamalo_oficial</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Yámalo · Un viaje a tu interior</span>
+    <span>Instagram <a href="https://www.instagram.com/yamalo_oficial/">@yamalo_oficial</a> · TikTok <a href="https://www.tiktok.com/@yamalo_oficial">@yamalo_oficial</a></span>
+  </div>
+</footer>
+</body>
+</html>
