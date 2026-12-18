@@ -90,6 +90,15 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
   .nav ul{display:none}
   .free{padding:26px}
 }
+.ediciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.ed{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ed.full{border:2px solid var(--navy)}
+.ed h3{margin:0;font-family:var(--display);color:var(--navy)}
+.ed ul{margin:0;padding-left:18px;color:#33405F}
+.ed li{color:#33405F}
+.ed .btn{margin-top:auto}
+.ed .alt{font-size:13px;color:#33405F}
+.ed .alt a{color:var(--pink);font-weight:700}
 </style>
 </head>
 <body>
@@ -130,17 +139,36 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
     <div class="wrap">
       <div class="free">
         <div>
-          <span class="tag">Workbook del mes · Noviembre 2026</span>
+          <span class="tag">Workbook de diciembre · Ikigai</span>
           <h2>Ikigai: encuentra tu propósito</h2>
-          <p>Un primer paso gratuito para explorar qué amas, en qué eres buena, qué necesita el mundo de ti y cómo eso puede sostenerte.</p>
-          <ul>
-            <li>Tu mapa Ikigai en cuatro círculos</li>
-            <li>Preguntas guía para cada área</li>
-            <li>Una pregunta poderosa para cerrar</li>
-          </ul>
+          <p>Empieza gratis con el abrebocas y, cuando quieras ir más profundo, sigue con la edición completa.</p>
+          <div class="ediciones">
+            <div class="ed">
+              <span class="pill now">Gratis</span>
+              <h3>Abrebocas</h3>
+              <ul>
+                <li>Tus dos primeros círculos: lo que amas y lo que se te da bien</li>
+                <li>Preguntas guía para empezar a mirarte</li>
+                <li>Una pregunta poderosa para cerrar</li>
+              </ul>
+              <a class="btn primary" href="ikigai-gratis.pdf" download>Descárgalo gratis</a>
+            </div>
+            <div class="ed full">
+              <span class="pill ok">Edición completa · $25.000 COP</span>
+              <h3>Profundiza</h3>
+              <ul>
+                <li>Los cuatro círculos del Ikigai</li>
+                <li>Pasión, misión, vocación y profesión</li>
+                <li>Tu mapa Ikigai y tu frase de propósito</li>
+                <li>Un plan de acción para dar el primer paso</li>
+              </ul>
+              <a class="btn navy" id="hotmart-ikigai" href="https://wa.me/573006455704?text=Hola%20Yansy%2C%20quiero%20la%20edici%C3%B3n%20completa%20del%20Workbook%20Ikigai%20%28%2425.000%29">Quiero la edición completa · $25.000</a>
+              <small class="alt">Te la envío por WhatsApp apenas confirmes tu pago.</small>
+            </div>
+          </div>
         </div>
         <div class="keyword">
-          <p>Escríbeme por mensaje directo en Instagram la palabra</p>
+          <p>¿Prefieres recibirlo por Instagram? Escríbeme la palabra</p>
           <div class="word">IKIGAI</div>
           <p>y te envío tu workbook gratuito.</p>
           <a class="btn primary" href="https://ig.me/m/yamalo_oficial">Enviar mensaje a @yamalo_oficial</a>
@@ -173,9 +201,9 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
         <table>
           <thead><tr><th>Mes</th><th>Workbook</th><th>Estado</th></tr></thead>
           <tbody>
-            <tr><td class="mes">Disponible</td><td class="tema">La Rueda de la Vida</td><td><a class="pill ok" href="https://go.hotmart.com/H107115927H">Comprar en Hotmart</a></td></tr>
-            <tr><td class="mes">Nov 2026</td><td class="tema">Ikigai: encuentra tu propósito</td><td><span class="pill now">Este mes</span></td></tr>
-            <tr><td class="mes">Dic 2026</td><td class="tema">Cierre de año: balance, gratitud y soltar</td><td><span class="pill soon">Próximamente</span></td></tr>
+            <tr><td class="mes">Disponible</td><td class="tema">La Rueda de la Vida</td><td><a class="pill ok" href="https://pay.hotmart.com/H107115927H?off=tblfnw68">$20.000 en Hotmart</a></td></tr>
+            <tr><td class="mes">Dic 2026</td><td class="tema">Ikigai: encuentra tu propósito</td><td><a class="pill now" href="ikigai-gratis.pdf" download>Gratis</a> <a class="pill ok" href="https://wa.me/573006455704?text=Hola%20Yansy%2C%20quiero%20la%20edici%C3%B3n%20completa%20del%20Workbook%20Ikigai%20%28%2425.000%29">Edición completa $25.000</a></td></tr>
+            <tr><td class="mes">Próximo</td><td class="tema">Cierre de año: balance, gratitud y soltar</td><td><span class="pill soon">Próximamente</span></td></tr>
             <tr><td class="mes">Ene 2027</td><td class="tema">Visión 2027: metas con sentido</td><td><span class="pill soon">Próximamente</span></td></tr>
             <tr><td class="mes">Feb 2027</td><td class="tema">Amor propio y autoestima</td><td><span class="pill soon">Próximamente</span></td></tr>
             <tr><td class="mes">Mar 2027</td><td class="tema">Creencias que te limitan</td><td><span class="pill soon">Próximamente</span></td></tr>
